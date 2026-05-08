@@ -1,0 +1,589 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:system-ui,sans-serif;color:#1a1a1a;}
+.shell{border:0.5px solid #e5e5e5;border-radius:12px;overflow:hidden;}
+.top-bar{background:#1A2C4E;padding:0 1.25rem;display:flex;align-items:center;justify-content:space-between;height:52px;}
+.brand{display:flex;align-items:center;gap:10px;}
+.logo{width:30px;height:30px;border:1.5px solid #C4933F;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#C4933F;}
+.bn{font-size:12px;font-weight:700;color:#fff;letter-spacing:.04em;}
+.bsub{font-size:10px;color:#C4933F;letter-spacing:.07em;text-transform:uppercase;}
+.tr{text-align:right;font-size:10px;color:rgba(255,255,255,.6);}
+.nav{display:flex;border-bottom:2px solid #C4933F;background:#f8f8f6;overflow-x:auto;}
+.nt{padding:11px 16px;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#888;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;margin-bottom:-2px;}
+.nt:hover{color:#444;}.nt.active{color:#1A2C4E;border-bottom-color:#C4933F;background:#fff;}
+.pg{display:none;padding:1.25rem;}.pg.active{display:block;}
+.ph{margin-bottom:1.25rem;padding-bottom:1rem;border-bottom:0.5px solid #e5e5e5;display:flex;justify-content:space-between;align-items:flex-start;}
+.pt{font-size:20px;font-weight:700;color:#1A2C4E;}.ps{font-size:12px;color:#888;margin-top:3px;}
+.bdg{padding:3px 9px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;display:inline-block;}
+.bs{background:#e6f5ee;color:#1a6e3c;}.bw{background:#fef4e6;color:#854F0B;}.bd{background:#fce8e8;color:#a32d2d;}.bi{background:#e6f0fc;color:#0c447c;}.bg2{background:#FAF3E0;color:#854F0B;}.bn2{background:#f5f5f3;color:#666;border:0.5px solid #e5e5e5;}
+.card{background:#fff;border:0.5px solid #e5e5e5;border-radius:10px;padding:1.25rem;margin-bottom:1.25rem;}
+.ct{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#888;margin-bottom:.875rem;display:flex;align-items:center;justify-content:space-between;}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.25rem;margin-bottom:1.25rem;}
+.three{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:1rem;margin-bottom:1.25rem;}
+.four{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px;margin-bottom:1.25rem;}
+.sec{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#C4933F;margin:14px 0 8px;padding-bottom:3px;border-bottom:1px solid #FAF3E0;}
+.sec:first-child{margin-top:0;}
+.fld{display:flex;gap:12px;padding:7px 0;border-bottom:0.5px solid #f0f0ee;}.fld:last-child{border-bottom:none;}
+.fl{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#888;width:145px;flex-shrink:0;padding-top:2px;}
+.fv{font-size:12px;flex:1;line-height:1.5;color:#333;}
+.blk{border-left:3px solid #C4933F;padding:8px 12px;margin-bottom:8px;background:#FAF3E0;border-radius:0 8px 8px 0;}
+.bt{font-size:12px;font-weight:700;margin-bottom:2px;color:#854F0B;}
+.bb{font-size:11px;color:#6b3500;line-height:1.5;}
+.tbl{width:100%;border-collapse:collapse;}
+.tbl th{background:#1A2C4E;color:#fff;padding:7px 10px;text-align:left;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;}
+.tbl td{font-size:11px;padding:8px 10px;border-bottom:0.5px solid #f0f0ee;vertical-align:top;}
+.tbl tr:last-child td{border-bottom:none;}
+.tbl tr:hover td{background:#fafaf8;}
+.pbw{width:100%;background:#e5e5e5;border-radius:3px;height:6px;overflow:hidden;margin-top:3px;}
+.pb{height:6px;border-radius:3px;}.pbg{background:#1d9e75;}.pba{background:#BA7517;}.pbr{background:#e24b4a;}
+.met{background:#f8f8f6;border-radius:8px;padding:1rem;position:relative;overflow:hidden;}
+.met::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:#C4933F;}
+.ml{font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#888;margin-bottom:4px;}
+.mv{font-size:22px;font-weight:700;font-family:monospace;line-height:1;}
+.md{font-size:11px;margin-top:2px;color:#888;}
+.clause{padding:10px 0;border-bottom:0.5px solid #f0f0ee;}
+.clause:last-child{border-bottom:none;}
+.clause-num{font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#888;margin-bottom:3px;}
+.clause-title{font-size:12px;font-weight:700;margin-bottom:3px;color:#1A2C4E;}
+.clause-body{font-size:11px;color:#555;line-height:1.6;}
+.sig-row{display:flex;gap:16px;margin-top:16px;flex-wrap:wrap;}
+.sig-box{flex:1;min-width:130px;border-top:0.5px solid #ccc;padding-top:8px;}
+.sig-name{font-size:12px;font-weight:700;}.sig-role{font-size:11px;color:#888;}.sig-date{font-size:11px;color:#888;margin-top:2px;}
+
+/* ROADMAP */
+.roadmap-lane{display:flex;gap:0;margin-bottom:1rem;overflow-x:auto;}
+.rm-phase{flex:1;min-width:160px;border-radius:8px;padding:12px;margin-right:4px;position:relative;}
+.rm-now{background:#1A2C4E;}.rm-h1{background:#854F0B;}.rm-h2{background:#185fa5;}.rm-h3{background:#1a6e3c;}
+.rm-label{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px;}
+.rm-now .rm-label{color:#C4933F;}.rm-h1 .rm-label{color:#F5C87A;}.rm-h2 .rm-label{color:#99bae8;}.rm-h3 .rm-label{color:#a8d8be;}
+.rm-title{font-size:12px;font-weight:700;color:#fff;margin-bottom:3px;}
+.rm-period{font-size:10px;color:rgba(255,255,255,.6);margin-bottom:8px;}
+.rm-item{font-size:10px;color:rgba(255,255,255,.8);display:flex;align-items:flex-start;gap:4px;margin-bottom:3px;line-height:1.4;}
+.rm-item::before{content:'·';font-weight:700;flex-shrink:0;}
+.rm-now .rm-item::before{color:#C4933F;}.rm-h1 .rm-item::before{color:#F5C87A;}.rm-h2 .rm-item::before{color:#99bae8;}.rm-h3 .rm-item::before{color:#a8d8be;}
+.rm-progress{margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,.2);}
+.rm-pct{font-size:11px;font-weight:700;color:#fff;}
+.rm-bar-bg{height:4px;background:rgba(255,255,255,.2);border-radius:2px;margin-top:3px;overflow:hidden;}
+.rm-bar-fill{height:4px;border-radius:2px;background:rgba(255,255,255,.7);}
+.arrow-between{display:flex;align-items:center;color:#C4933F;font-size:18px;padding:0 2px;align-self:center;}
+
+/* STATUS REPORT */
+.rag-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700;}
+.rp-g{background:#e6f5ee;color:#1a6e3c;}.rp-a{background:#fef4e6;color:#854F0B;}.rp-r{background:#fce8e8;color:#a32d2d;}
+.pillar-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:0.5px solid #f0f0ee;}
+.pillar-row:last-child{border-bottom:none;}
+.pr-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+.pd-g{background:#1d9e75;}.pd-a{background:#BA7517;}.pd-r{background:#e24b4a;}
+.pr-name{font-size:12px;font-weight:600;flex:1;}
+.pr-detail{font-size:11px;color:#555;}
+.action-box{border-radius:8px;padding:10px 12px;margin-bottom:8px;border-left:4px solid;}
+.ab-red{background:#fce8e8;border-color:#e24b4a;}
+.ab-amber{background:#fef4e6;border-color:#C4933F;}
+.ab-blue{background:#e6f0fc;border-color:#185fa5;}
+.ab-title{font-size:12px;font-weight:700;margin-bottom:2px;}
+.ab-red .ab-title{color:#a32d2d;}.ab-amber .ab-title{color:#854F0B;}.ab-blue .ab-title{color:#0c447c;}
+.ab-body{font-size:11px;line-height:1.5;}
+.ab-red .ab-body{color:#a32d2d;}.ab-amber .ab-body{color:#854F0B;}.ab-blue .ab-body{color:#0c447c;}
+.milestone-row{display:flex;gap:10px;padding:8px 0;border-bottom:0.5px solid #f0f0ee;align-items:flex-start;}
+.milestone-row:last-child{border-bottom:none;}
+.ms-dot{width:14px;height:14px;border-radius:50%;border:2px solid;flex-shrink:0;margin-top:3px;}
+.ms-done{background:#C4933F;border-color:#C4933F;}.ms-due{background:transparent;border-color:#BA7517;}.ms-plan{background:transparent;border-color:#ccc;}
+.ms-body{flex:1;}.ms-title{font-size:12px;font-weight:600;margin-bottom:1px;}.ms-meta{font-size:11px;color:#888;}
+
+/* BUDGET */
+.budget-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:0.5px solid #f0f0ee;}
+.budget-row:last-child{border-bottom:none;}
+.br-label{font-size:12px;font-weight:500;flex:1;}
+.br-budget{font-family:monospace;font-size:12px;font-weight:700;width:80px;text-align:right;}
+.br-actual{font-family:monospace;font-size:12px;width:80px;text-align:right;}
+.br-var{font-family:monospace;font-size:12px;font-weight:700;width:70px;text-align:right;}
+.bv-pos{color:#1a6e3c;}.bv-neg{color:#a32d2d;}.bv-neu{color:#888;}
+
+/* LESSONS LEARNED */
+.lesson{background:#f8f8f6;border-radius:10px;padding:12px;margin-bottom:10px;border-left:4px solid;}
+.ll-major{border-color:#e24b4a;}.ll-medium{border-color:#BA7517;}.ll-minor{border-color:#1d9e75;}
+.ll-ref{font-size:10px;color:#888;font-family:monospace;margin-bottom:3px;}
+.ll-title{font-size:12px;font-weight:700;margin-bottom:4px;}
+.ll-major .ll-title{color:#a32d2d;}.ll-medium .ll-title{color:#854F0B;}.ll-minor .ll-title{color:#1a6e3c;}
+.ll-body{font-size:11px;color:#555;line-height:1.5;}
+.ll-lessons{margin-top:8px;padding-top:8px;border-top:0.5px solid #e5e5e5;}
+.ll-l-title{font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#888;margin-bottom:4px;}
+.ll-l-item{font-size:11px;color:#333;display:flex;align-items:flex-start;gap:5px;margin-bottom:3px;line-height:1.4;}
+.ll-l-item::before{content:'→';font-weight:700;flex-shrink:0;color:#C4933F;}
+.ll-meta{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;align-items:center;}
+.theme-box{background:#1A2C4E;border-radius:8px;padding:12px 16px;margin-top:1rem;}
+.tb-title{font-size:12px;font-weight:700;color:#C4933F;margin-bottom:6px;}
+.tb-items{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.tb-item{background:rgba(255,255,255,.08);border-radius:6px;padding:8px 10px;}
+.tb-item-title{font-size:11px;font-weight:700;color:#fff;margin-bottom:2px;}
+.tb-item-body{font-size:10px;color:rgba(255,255,255,.7);line-height:1.4;}
+</style>
+
+<h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">GRC programme management — programme charter, roadmap, budget and resource plan, monthly status reporting, and lessons learned log</h2>
+
+<div class="shell">
+<div class="top-bar">
+  <div class="brand">
+    <div class="logo">DG</div>
+    <div><div class="bn">Programme management</div><div class="bsub">The spine that holds the GRC programme together</div></div>
+  </div>
+  <div class="tr">Group Holdings (Pty) Ltd · Divan Gerber · FY 2025</div>
+</div>
+
+<div class="nav">
+  <div class="nt active" onclick="showPg('charter')">Programme charter</div>
+  <div class="nt" onclick="showPg('roadmap')">Roadmap</div>
+  <div class="nt" onclick="showPg('budget')">Budget and resources</div>
+  <div class="nt" onclick="showPg('status')">Status reporting</div>
+  <div class="nt" onclick="showPg('lessons')">Lessons learned log</div>
+</div>
+
+<!-- ══════════ CHARTER ══════════ -->
+<div id="pg-charter" class="pg active">
+  <div class="ph">
+    <div><div class="pt">GRC programme charter</div><div class="ps">Foundational mandate document · Board and CEO signed · Version 3.0 · January 2025 · The document from which everything else derives authority</div></div>
+    <span class="bdg bs">Signed — Jan 2025</span>
+  </div>
+
+  <div class="card">
+    <div style="text-align:center;padding:1rem 0 1.25rem;border-bottom:0.5px solid #e5e5e5;margin-bottom:1.25rem;">
+      <div style="font-size:10px;color:#888;letter-spacing:.08em;text-transform:uppercase;margin-bottom:5px;">Group Holdings (Pty) Ltd — Confidential</div>
+      <div style="font-size:18px;font-weight:700;color:#1A2C4E;margin-bottom:4px;">GRC Programme Charter</div>
+      <div style="font-size:12px;color:#888;">Effective 1 January 2025 · Version 3.0 · Supersedes v2.1 dated January 2024</div>
+      <div style="display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap;">
+        <span class="bdg bs">CEO signed</span><span class="bdg bs">Board approved</span><span class="bdg bs">ARC endorsed</span><span class="bdg bg2">Annual reaffirmation required</span>
+      </div>
+    </div>
+
+    <div class="sec">Chapter 1 — Purpose and regulatory basis</div>
+    <div class="clause">
+      <div class="clause-num">Clause 1.1 — Purpose</div>
+      <div class="clause-title">Why this charter exists</div>
+      <div class="clause-body">This charter formally establishes the mandate, authority, scope, independence, and accountability structure of the Group's Governance, Risk and Compliance programme. It is the foundational document from which all GRC policies, frameworks, procedures, and reporting obligations derive their authority. No GRC activity that falls outside the scope of this charter may be undertaken without Board approval of a charter amendment. Every element of the GRC programme — from the risk register to the Board reporting pack — exists because this charter authorises it.</div>
+    </div>
+    <div class="clause">
+      <div class="clause-num">Clause 1.2 — Regulatory and governance basis</div>
+      <div class="clause-title">The laws that require this programme to exist</div>
+      <div class="clause-body">The GRC programme is established in response to and in compliance with: the Financial Sector Regulation Act (FSRA) and CISCA — as the Group holds an FSP licence requiring ongoing compliance infrastructure; FICA — which requires an accountable institution to have an approved MLCO, an AML/CTF risk management and compliance programme, and an approved Risk Management and Compliance Programme (RMCP); the Pension Funds Act — as the Group administers a registered pension fund with fiduciary obligations to 1,847 members; POPIA — which requires all organisations processing personal information to implement an accountable compliance programme; and King IV — which requires the Board to exercise oversight of risk governance as a matter of principle. Where regulatory requirements exceed programme standards, regulation prevails without exception.</div>
+    </div>
+
+    <div class="sec">Chapter 2 — Mandate, authority and independence</div>
+    <div class="clause">
+      <div class="clause-num">Clause 2.1 — Programme mandate</div>
+      <div class="clause-title">What the Board has authorised GRC to do</div>
+      <div class="clause-body">The Board mandates Divan Gerber (Head of GRC) to design, implement, maintain, and continuously improve the Group's GRC programme. This mandate encompasses five domains: (a) the enterprise risk management framework and the Group Risk Register — ensuring all material risks are identified, assessed, owned, and treated; (b) the compliance management programme — covering all 32 regulatory obligations across FSCA, SARB, FIC, and the Information Regulator; (c) governance standards and Board support — including King IV compliance, committee secretariat support, and policy lifecycle management; (d) AML and FICA programme oversight — including the MLCO function, CDD/EDD programme, STR/CTR filing, and FIC engagement; and (e) the POPIA privacy programme — including the Information Officer function, PIIA oversight, and breach notification management.</div>
+    </div>
+    <div class="clause">
+      <div class="clause-num">Clause 2.2 — Unrestricted access</div>
+      <div class="clause-title">GRC's right of access — non-negotiable</div>
+      <div class="clause-body">GRC shall have unrestricted access to all business units, records, systems, premises, personnel, and information necessary to discharge its programme obligations. No Department Head, ExCo member, or other employee may restrict GRC access, withhold information, or delay GRC's requests. Any attempt to restrict access must be immediately reported to the CEO and ARC Chair by Divan Gerber. The ARC Chair may escalate unrestricted access violations to the full Board and to the relevant regulator.</div>
+    </div>
+    <div class="clause">
+      <div class="clause-num">Clause 2.3 — Authority to override</div>
+      <div class="clause-title">When GRC can stop a transaction or activity</div>
+      <div class="clause-body">Where GRC identifies a compliance breach, material control failure, or risk exposure exceeding the Board-approved risk appetite, the Head of GRC has the authority to: (a) require immediate cessation of the relevant activity; (b) place a compliance hold on a transaction, account, or process; and (c) escalate directly to the ARC Chair without CEO intermediation. This authority is non-delegable and may not be overridden by any person below the ARC Chair. Any exercise of override authority is documented in the GRC incident register within 24 hours.</div>
+    </div>
+
+    <div class="sec">Chapter 3 — Reporting lines and independence</div>
+    <div class="clause">
+      <div class="clause-num">Clause 3.1 — Functional independence</div>
+      <div class="clause-title">Why GRC reports to both the CEO and the ARC — and what each relationship covers</div>
+      <div class="clause-body">Divan Gerber reports: (a) functionally to the ARC Chair and ARC on all GRC programme matters, regulatory compliance status, material risk positions, and any concerns about management conduct or governance — this reporting line is independent and may not be filtered, edited, or delayed by the CEO or any ExCo member; and (b) administratively to the CEO for personnel management, operational matters, day-to-day resource allocation, and programme administrative requirements. The CEO may not override or filter GRC's functional reports to the ARC. Any attempt to do so must be disclosed to the ARC Chair by Divan Gerber within 24 hours.</div>
+    </div>
+    <div class="clause">
+      <div class="clause-num">Clause 3.2 — Protection from retaliation</div>
+      <div class="clause-title">The protection that makes functional independence real</div>
+      <div class="clause-body">No employee — including any ExCo member — may take adverse action against Divan Gerber or any GRC team member for: (a) escalating a compliance concern through the correct channels; (b) filing a regulatory report or voluntary disclosure; (c) challenging a first-line risk rating or self-assessment; (d) refusing to conceal, downgrade, or delay a material compliance finding; or (e) accessing the ARC Chair directly. Any allegation of retaliation against GRC staff is reportable directly to the Board Chair and constitutes a serious governance failure requiring Board-level investigation.</div>
+    </div>
+
+    <div class="sec">Chapter 4 — Resources and budget</div>
+    <div class="clause">
+      <div class="clause-num">Clause 4.1 — Adequacy commitment</div>
+      <div class="clause-title">The Board's commitment to resource the programme adequately</div>
+      <div class="clause-body">The Board commits to providing the GRC programme with adequate human and financial resources to fulfil all regulatory obligations at all times. The GRC budget is approved by the Board annually — not solely by the CEO — and may not be reduced below the regulatory adequacy threshold without ARC approval. Any proposed reduction to GRC headcount or budget that would impair regulatory compliance must be escalated to the ARC Chair before implementation. For FY2025: opex R5.48M (Board approved); capital R1.8M for GRC platform (Board approved Q2 2025).</div>
+    </div>
+
+    <div class="sec">Chapter 5 — Review, amendment and reaffirmation</div>
+    <div class="clause">
+      <div class="clause-num">Clause 5.1 — Annual reaffirmation</div>
+      <div class="clause-title">This charter must be actively reaffirmed — not passively renewed</div>
+      <div class="clause-body">This charter shall be presented to the Board at the first Board meeting of each financial year for formal reaffirmation. Reaffirmation requires the Board to confirm that: (a) the mandate remains appropriate for the regulatory environment; (b) the resource commitment is adequate; (c) GRC's independence has not been compromised in the preceding year; and (d) no amendment is required. Any material change to GRC's mandate, independence, reporting line, budget, or scope requires a Board resolution and an updated charter version before taking effect.</div>
+    </div>
+
+    <div class="sig-row">
+      <div class="sig-box"><div class="sig-name">Board Chair</div><div class="sig-role">On behalf of the Board of Directors</div><div class="sig-date">15 January 2025</div></div>
+      <div class="sig-box"><div class="sig-name">Dr. N. Sithole</div><div class="sig-role">ARC Chair — endorsed</div><div class="sig-date">15 January 2025</div></div>
+      <div class="sig-box"><div class="sig-name">S. Dlamini</div><div class="sig-role">CEO — acknowledged</div><div class="sig-date">15 January 2025</div></div>
+      <div class="sig-box"><div class="sig-name">Divan Gerber</div><div class="sig-role">Head of GRC — accepted</div><div class="sig-date">15 January 2025</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ ROADMAP ══════════ -->
+<div id="pg-roadmap" class="pg">
+  <div class="ph">
+    <div><div class="pt">GRC programme roadmap</div><div class="ps">Current state → Target state · Three-horizon plan · FY2022 baseline through FY2027 · Each horizon has measurable outcomes, not aspirational statements</div></div>
+    <span class="bdg bw">H1 in execution · H2 planning</span>
+  </div>
+
+  <div class="four">
+    <div class="met"><div class="ml">Current maturity</div><div class="mv" style="color:#854F0B;">3.1</div><div class="md">Defined — FY2025</div></div>
+    <div class="met"><div class="ml">H1 target (Dec 2025)</div><div class="mv">3.5</div><div class="md">At risk — tech lag</div></div>
+    <div class="met"><div class="ml">H2 target (Dec 2026)</div><div class="mv">4.0</div><div class="md">Requires platform go-live</div></div>
+    <div class="met"><div class="ml">H3 target (Dec 2027)</div><div class="mv" style="color:#1a6e3c;">4.5</div><div class="md">Predictive GRC</div></div>
+  </div>
+
+  <!-- CURRENT STATE vs TARGET STATE -->
+  <div class="card" style="margin-bottom:1.25rem;">
+    <div class="ct">Current state vs target state — the gap that must be closed</div>
+    <table class="tbl">
+      <thead><tr><th>Dimension</th><th>Current state (Jul 2025)</th><th>Target state (Dec 2027)</th><th>Primary enabler</th></tr></thead>
+      <tbody>
+        <tr><td style="font-weight:600;">GRC technology</td><td>80% manual — Excel, email, SharePoint</td><td>90% automated — GRC platform, API integrations, live dashboards</td><td>GRC platform go-live Jun 2026</td></tr>
+        <tr><td style="font-weight:600;">Board reporting</td><td>3–4 days to compile quarterly pack manually</td><td>One-click generation from live data in under 30 minutes</td><td>GRC platform reporting module</td></tr>
+        <tr><td style="font-weight:600;">Compliance monitoring</td><td>Quarterly testing cycles — point-in-time snapshots</td><td>Continuous controls monitoring — real-time KCI dashboards for all 18 indicators</td><td>GRC platform + API integrations</td></tr>
+        <tr><td style="font-weight:600;">POPIA compliance</td><td>78% — 4 BU PIIAs outstanding</td><td>100% PIIA completion — all BUs assessed and controls implemented</td><td>Privacy Officer capacity + GRC platform</td></tr>
+        <tr><td style="font-weight:600;">AML programme</td><td>CDD backlog 12 files · MLCO at 110% capacity · AML Analyst vacancy</td><td>0 CDD backlog · AML Analyst in post · Acting MLCO fully documented</td><td>AML Analyst hire Sep 2025</td></tr>
+        <tr><td style="font-weight:600;">Risk culture</td><td>3.2/5 — Psychological safety gap (2.9). GRC seen as police.</td><td>3.8/5 — Staff escalate voluntarily. GRC seen as business partner.</td><td>CEO behaviour + incentive realignment</td></tr>
+        <tr><td style="font-weight:600;">Regulatory readiness</td><td>Reactive to COFI — survey response in progress</td><td>COFI-compliant on effective date — implementation roadmap complete</td><td>COFI workstream + Legal partnership</td></tr>
+        <tr><td style="font-weight:600;">Assurance coverage</td><td>POPIA and cyber have significant combined assurance gaps</td><td>All material risk areas with ≥2 lines of assurance coverage</td><td>IA POPIA audit (FY2026) + pen testing</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- HORIZON ROADMAP -->
+  <div class="card">
+    <div class="ct">Three-horizon roadmap — FY2023 to FY2027</div>
+    <div class="roadmap-lane">
+      <div class="rm-phase rm-now">
+        <div class="rm-label">Baseline</div>
+        <div class="rm-title">FY2022 – FY2024</div>
+        <div class="rm-period">Maturity: 1.8 → 2.7/5</div>
+        <div class="rm-item">GRC function established</div>
+        <div class="rm-item">Risk register created — 42 risks</div>
+        <div class="rm-item">MLCO and Compliance Officer appointed</div>
+        <div class="rm-item">Board GRC reporting commenced</div>
+        <div class="rm-item">FSCA satisfactory inspections × 2</div>
+        <div class="rm-item">RCF-2025-007 near miss — lessons applied</div>
+        <div class="rm-progress"><div class="rm-pct">Complete</div><div class="rm-bar-bg"><div class="rm-bar-fill" style="width:100%;"></div></div></div>
+      </div>
+      <div class="arrow-between">→</div>
+      <div class="rm-phase rm-h1">
+        <div class="rm-label">Horizon 1</div>
+        <div class="rm-title">Strengthen foundations</div>
+        <div class="rm-period">Jan – Dec 2025 · Target: 3.5/5</div>
+        <div class="rm-item">Close all critical control gaps (IRP, DDQ, POPIA)</div>
+        <div class="rm-item">AML Analyst hired — Sep 2025</div>
+        <div class="rm-item">POPIA PIIA programme complete</div>
+        <div class="rm-item">GRC platform RFP, vendor selected</div>
+        <div class="rm-item">COFI Act survey response filed</div>
+        <div class="rm-item">Compliance score ≥95%</div>
+        <div class="rm-item">100% submission timeliness maintained</div>
+        <div class="rm-item">Risk culture score: 3.2 → 3.5</div>
+        <div class="rm-progress"><div class="rm-pct">62% complete · Jul 2025</div><div class="rm-bar-bg"><div class="rm-bar-fill" style="width:62%;"></div></div></div>
+      </div>
+      <div class="arrow-between">→</div>
+      <div class="rm-phase rm-h2">
+        <div class="rm-label">Horizon 2</div>
+        <div class="rm-title">Automate and integrate</div>
+        <div class="rm-period">Jan – Dec 2026 · Target: 4.0/5</div>
+        <div class="rm-item">GRC platform go-live — Jun 2026</div>
+        <div class="rm-item">Real-time Board dashboards</div>
+        <div class="rm-item">All 18 KCIs automated from API feeds</div>
+        <div class="rm-item">Digital policy approval and attestation</div>
+        <div class="rm-item">COFI Act implementation — licence update</div>
+        <div class="rm-item">ESG / Responsible Investment Policy</div>
+        <div class="rm-item">External GRC quality review</div>
+        <div class="rm-item">Annual penetration testing commences</div>
+        <div class="rm-item">IA POPIA review (first dedicated audit)</div>
+        <div class="rm-progress"><div class="rm-pct">8% complete</div><div class="rm-bar-bg"><div class="rm-bar-fill" style="width:8%;"></div></div></div>
+      </div>
+      <div class="arrow-between">→</div>
+      <div class="rm-phase rm-h3">
+        <div class="rm-label">Horizon 3</div>
+        <div class="rm-title">Lead and predict</div>
+        <div class="rm-period">Jan – Dec 2027 · Target: 4.5/5</div>
+        <div class="rm-item">SIEM integration — cyber event feeds</div>
+        <div class="rm-item">AI-assisted risk identification live</div>
+        <div class="rm-item">Predictive control failure alerts</div>
+        <div class="rm-item">Automated Board pack generation</div>
+        <div class="rm-item">Succession gaps fully closed</div>
+        <div class="rm-item">Compliance score ≥98%</div>
+        <div class="rm-item">Risk culture score ≥3.8/5</div>
+        <div class="rm-item">GRC centre of excellence — recognised</div>
+        <div class="rm-item">Top-quartile SA FSP maturity benchmark</div>
+        <div class="rm-progress"><div class="rm-pct">Planning phase</div><div class="rm-bar-bg"><div class="rm-bar-fill" style="width:0%;"></div></div></div>
+      </div>
+    </div>
+
+    <div class="ct" style="margin-top:1rem;">Maturity trajectory — pillar by pillar</div>
+    <table class="tbl">
+      <thead><tr><th>Pillar</th><th>FY2022</th><th>FY2023</th><th>FY2024</th><th>FY2025 (now)</th><th>FY2026 target</th><th>FY2027 target</th><th>Primary FY2026 driver</th></tr></thead>
+      <tbody>
+        <tr><td style="font-weight:600;">Governance</td><td>2.2</td><td>2.8</td><td>3.1</td><td>3.4</td><td>3.8</td><td>4.2</td><td>COFI implementation, Tech NED appointment</td></tr>
+        <tr><td style="font-weight:600;">Risk management</td><td>1.8</td><td>2.4</td><td>2.7</td><td>3.0</td><td>3.4</td><td>4.0</td><td>GRC platform risk module, AI horizon scanning</td></tr>
+        <tr><td style="font-weight:600;">Compliance management</td><td>1.9</td><td>2.5</td><td>2.9</td><td>3.2</td><td>3.8</td><td>4.5</td><td>Automated compliance calendar, COFI readiness</td></tr>
+        <tr><td style="font-weight:600;">AML / FICA</td><td>2.4</td><td>3.0</td><td>3.3</td><td>3.6</td><td>4.0</td><td>4.5</td><td>AML Analyst in post, RFM integration with GRC platform</td></tr>
+        <tr><td style="font-weight:600;">Pension Funds Act</td><td>2.8</td><td>3.2</td><td>3.5</td><td>3.8</td><td>4.0</td><td>4.2</td><td>PF Admin audit completion, member statement backlog</td></tr>
+        <tr><td style="font-weight:600;">POPIA / privacy</td><td>1.2</td><td>1.8</td><td>2.2</td><td>2.8</td><td>3.5</td><td>4.0</td><td>All PIIAs complete, IA POPIA audit, IR registration</td></tr>
+        <tr><td style="font-weight:600;">Technology</td><td>1.5</td><td>1.8</td><td>2.0</td><td>2.3</td><td>3.5</td><td>4.0</td><td>GRC platform go-live Jun 2026 — primary enabler</td></tr>
+        <tr style="background:#FAF3E0;"><td style="font-weight:700;">Overall</td><td style="font-weight:700;">2.0</td><td style="font-weight:700;">2.4</td><td style="font-weight:700;">2.7</td><td style="font-weight:700;">3.1</td><td style="font-weight:700;">3.5</td><td style="font-weight:700;">4.1</td><td style="font-weight:600;color:#854F0B;">Platform go-live is the binding constraint for FY2026</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══════════ BUDGET ══════════ -->
+<div id="pg-budget" class="pg">
+  <div class="ph">
+    <div><div class="pt">Budget and resource plan</div><div class="ps">FY 2025 opex R5.48M · Capital R1.8M GRC platform · Board approved · Mid-year review July 2025</div></div>
+    <span class="bdg bs">Board approved · FY2025</span>
+  </div>
+
+  <div class="four">
+    <div class="met"><div class="ml">Total opex approved</div><div class="mv">R5.48M</div><div class="md">Board approved Jan 2025</div></div>
+    <div class="met"><div class="ml">H1 opex actual</div><div class="mv">R2.30M</div><div class="md">42% of annual budget</div></div>
+    <div class="met"><div class="ml">H1 variance</div><div class="mv" style="color:#1a6e3c;">+R40K</div><div class="md">Under budget — AML Analyst vacancy</div></div>
+    <div class="met"><div class="ml">Capital approved</div><div class="mv">R1.8M</div><div class="md">GRC platform — 0 spent (vendor pending)</div></div>
+  </div>
+
+  <div class="two">
+    <div class="card">
+      <div class="ct">FY 2025 opex budget — line by line</div>
+      <div style="display:flex;gap:8px;padding:6px 0;border-bottom:0.5px solid #e5e5e5;margin-bottom:4px;">
+        <div style="font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#888;flex:1;">Category</div>
+        <div style="font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#888;width:80px;text-align:right;">Annual</div>
+        <div style="font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#888;width:80px;text-align:right;">H1 actual</div>
+        <div style="font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#888;width:70px;text-align:right;">Variance</div>
+      </div>
+      <div class="budget-row"><div class="br-label">Personnel — 7 roles (incl. vacancy)</div><div class="br-budget">R4,200K</div><div class="br-actual">R1,820K</div><div class="br-var bv-pos">+R40K</div></div>
+      <div class="budget-row"><div class="br-label">Training and CPD — all GRC KIs</div><div class="br-budget">R280K</div><div class="br-actual">R46K</div><div class="br-var bv-neu">On track</div></div>
+      <div class="budget-row"><div class="br-label">External advisory — legal, specialist, interim MLCO</div><div class="br-budget">R650K</div><div class="br-actual">R210K</div><div class="br-var bv-neu">On track</div></div>
+      <div class="budget-row"><div class="br-label">Technology — existing licences and tools</div><div class="br-budget">R180K</div><div class="br-actual">R90K</div><div class="br-var bv-neu">On track</div></div>
+      <div class="budget-row"><div class="br-label">Regulatory subscriptions and levies</div><div class="br-budget">R95K</div><div class="br-actual">R95K</div><div class="br-var bv-neu">Fully committed H1</div></div>
+      <div class="budget-row"><div class="br-label">Miscellaneous — travel, venues, printing</div><div class="br-budget">R75K</div><div class="br-actual">R35K</div><div class="br-var bv-neu">On track</div></div>
+      <div class="budget-row" style="background:#FAF3E0;"><div class="br-label" style="font-weight:700;">Total opex</div><div class="br-budget" style="font-weight:700;">R5,480K</div><div class="br-actual" style="font-weight:700;">R2,296K</div><div class="br-var bv-pos" style="font-weight:700;">+R40K</div></div>
+
+      <div style="margin-top:12px;padding:10px;background:#e6f5ee;border-radius:8px;font-size:11px;color:#1a6e3c;line-height:1.5;"><strong>Budget note:</strong> H1 underspend of R40K is entirely attributable to the AML Analyst vacancy (position open since May 2025). Once the hire is made in September 2025, the underspend will be absorbed in H2. Full-year opex forecast remains within the R5.48M approved budget.</div>
+    </div>
+
+    <div class="card">
+      <div class="ct">Capital budget — GRC platform programme</div>
+      <div class="fld"><div class="fl">Board approval</div><div class="fv">R1,800,000 approved at the Q2 2025 Board meeting. Separate from opex. The CFO holds the capital budget line. GRC provides the investment justification and vendor selection recommendation.</div></div>
+      <div class="fld"><div class="fl">Spend to date</div><div class="fv">R0 — vendor has not yet been selected. Committed spend commences on contract signature (target November 2025). Capital is drawn down phased over the implementation period.</div></div>
+      <div class="fld"><div class="fl">Spend breakdown (planned)</div><div class="fv">Vendor licence: R600K · Implementation services: R800K · Data migration and testing: R250K · Staff training: R100K · Contingency (5%): R50K</div></div>
+      <div class="fld"><div class="fl">Ongoing licence (FY2027+)</div><div class="fv">Estimated R700K–R1.0M per annum from FY2027. To be included in FY2027 opex budget submission once vendor and final pricing are confirmed.</div></div>
+      <div class="fld"><div class="fl">ROI justification</div><div class="fv">The platform eliminates 80% of manual GRC processes, reduces Board pack production from 4 days to under 30 minutes, and is the primary enabler of maturity target 4.0/5. One FIC enforcement action or FSCA penalty could exceed R10M — the platform cost is immaterial by comparison.</div></div>
+
+      <div class="sec" style="margin-top:14px;">3-year budget trajectory</div>
+      <div style="margin-bottom:8px;"><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px;"><span>FY2023 opex (baseline)</span><span style="font-family:monospace;">R3.8M</span></div><div class="pbw"><div class="pb pbg" style="width:69%;"></div></div></div>
+      <div style="margin-bottom:8px;"><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px;"><span>FY2024 opex</span><span style="font-family:monospace;">R4.6M</span></div><div class="pbw"><div class="pb pbg" style="width:84%;"></div></div></div>
+      <div style="margin-bottom:8px;"><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px;"><span>FY2025 opex (approved)</span><span style="font-family:monospace;">R5.48M</span></div><div class="pbw"><div class="pb pbg" style="width:100%;"></div></div></div>
+      <div style="font-size:11px;color:#666;margin-top:6px;line-height:1.5;">Year-on-year increase: +21% FY2024, +19% FY2025. The increase reflects: growing regulatory complexity (COFI, POPIA enforcement, FATF pressure), the AML Analyst hire, and a deliberate investment in programme capability. GRC budget as a percentage of Group opex: approximately 1.8% — within the industry norm of 1.5–2.5% for a regulated FSP of this scale and regulatory complexity.</div>
+    </div>
+  </div>
+
+  <!-- RESOURCE PLAN -->
+  <div class="card">
+    <div class="ct">Team resource plan — current and planned</div>
+    <table class="tbl">
+      <thead><tr><th>Role</th><th>Incumbent</th><th>FSCA KI</th><th>FY2025 cost</th><th>Succession status</th><th>FY2026 plan</th></tr></thead>
+      <tbody>
+        <tr><td style="font-weight:600;">Head of GRC</td><td>Divan Gerber</td><td><span class="bdg bs" style="font-size:9px;">Approved</span></td><td>R1,150K</td><td>No documented successor — gap identified</td><td>Succession plan to Board Q4 2025</td></tr>
+        <tr><td style="font-weight:600;">Risk Manager</td><td>Thabo Mokoena</td><td><span class="bdg bn2" style="font-size:9px;">N/A</span></td><td>R760K</td><td>Risk Analyst 2 developing (RE5 pathway Aug 2025)</td><td>RE5 milestone Q3 2025</td></tr>
+        <tr><td style="font-weight:600;">Compliance Officer</td><td>Naledi Pieterse</td><td><span class="bdg bs" style="font-size:9px;">Approved</span></td><td>R830K</td><td>No designated acting Compliance Officer</td><td>Risk Analyst 2 as potential acting — assess Q4 2025</td></tr>
+        <tr><td style="font-weight:600;">MLCO</td><td>Kagiso Dlamini</td><td><span class="bdg bs" style="font-size:9px;">Approved</span></td><td>R910K</td><td>Acting MLCO procedure documented. Deloitte interim identified.</td><td>AML Analyst hire provides succession depth</td></tr>
+        <tr><td style="font-weight:600;">Governance Analyst</td><td>Sibongile Mthembu</td><td><span class="bdg bn2" style="font-size:9px;">N/A</span></td><td>R520K</td><td>Adequate — role is specialised but not regulated</td><td>No change planned</td></tr>
+        <tr><td style="font-weight:600;">Risk Analysts × 2</td><td>Two analysts</td><td><span class="bdg bn2" style="font-size:9px;">N/A</span></td><td>R780K combined</td><td>RA2 pursuing RE5 — succession pipeline building</td><td>RE5 milestone creates internal talent pool</td></tr>
+        <tr><td style="font-weight:600;color:#a32d2d;">AML Analyst</td><td><span style="color:#a32d2d;">VACANCY</span></td><td><span class="bdg bn2" style="font-size:9px;">N/A</span></td><td>R250K (H2 only)</td><td>Shortlist of 4. Interviews July 2025. Start Sep 2025.</td><td>Full-year cost R500K from FY2026 opex budget</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══════════ STATUS ══════════ -->
+<div id="pg-status" class="pg">
+  <div class="ph">
+    <div><div class="pt">Programme status report — July 2025</div><div class="ps">Monthly ExCo dashboard · Issued by 5th of each month · One page to read, three actions to take · Overall RAG: Amber</div></div>
+    <span class="bdg bw">July 2025 · Overall: Amber</span>
+  </div>
+
+  <div class="four">
+    <div class="met"><div class="ml">Compliance score</div><div class="mv" style="color:#854F0B;">94%</div><div class="md">↑ 3pp vs Q1</div></div>
+    <div class="met"><div class="ml">Critical risks</div><div class="mv" style="color:#a32d2d;">3</div><div class="md">All with treatment plans</div></div>
+    <div class="met"><div class="ml">Submissions YTD</div><div class="mv" style="color:#1a6e3c;">100%</div><div class="md">12 of 12 on time</div></div>
+    <div class="met"><div class="ml">Budget variance</div><div class="mv" style="color:#1a6e3c;">+R40K</div><div class="md">Under budget H1</div></div>
+  </div>
+
+  <div class="two">
+    <div class="card">
+      <div class="ct">Pillar status — July 2025</div>
+      <div class="pillar-row"><div class="pr-dot pd-g"></div><div class="pr-name">Governance</div><div class="pr-detail">Green · Charter current · King IV 16/17 · Q2 report issued</div></div>
+      <div class="pillar-row"><div class="pr-dot pd-g"></div><div class="pr-name">FICA / AML</div><div class="pr-detail">Green · CDD v4.2 deployed · 3 STRs on time · Backlog 12 files Aug</div></div>
+      <div class="pillar-row"><div class="pr-dot pd-g"></div><div class="pr-name">Compliance management</div><div class="pr-detail">Green · 100% submissions · FSCA satisfactory · COFI survey 60%</div></div>
+      <div class="pillar-row"><div class="pr-dot pd-g"></div><div class="pr-name">Pension Funds Act</div><div class="pr-detail">Green · AFS unqualified · 0 arrears · Trustees compliant</div></div>
+      <div class="pillar-row"><div class="pr-dot pd-a"></div><div class="pr-name">POPIA</div><div class="pr-detail">Amber · 78% compliant · 4 PIIAs · Distribution started Jul</div></div>
+      <div class="pillar-row"><div class="pr-dot pd-a"></div><div class="pr-name">Internal controls</div><div class="pr-detail">Amber · 75% effective · IRP overdue · DDQ 2 outstanding Sep</div></div>
+      <div class="pillar-row"><div class="pr-dot pd-r"></div><div class="pr-name">Technology</div><div class="pr-detail">Red · 2.3/5 maturity · 80% manual · Platform RFP Aug 2025</div></div>
+    </div>
+    <div class="card">
+      <div class="ct">Top 3 ExCo actions required — July 2025</div>
+      <div class="action-box ab-red">
+        <div class="ab-title">1. Cyber IRP — CEO confirmation of completion by 31 July</div>
+        <div class="ab-body">IRP v2.0 draft complete. Tabletop exercise scheduled 25 July. Divan Gerber requires CEO to confirm Board-level awareness that this is the Group's most material open audit finding (AF-2025-01 — overdue). Written confirmation from IT Manager of completion required before 31 July.</div>
+      </div>
+      <div class="action-box ab-amber">
+        <div class="ab-title">2. AML Analyst hire — CEO to confirm Q3 priority with HR</div>
+        <div class="ab-body">Shortlist of 4 candidates ready. Interviews this month. CEO must confirm this hire is a Q3 priority before the MLCO's capacity situation creates an FSCA adequacy concern. Target start date: 1 September 2025.</div>
+      </div>
+      <div class="action-box ab-blue">
+        <div class="ab-title">3. Data retention schedule — CEO signature required by 31 July</div>
+        <div class="ab-body">POPIA-required document completed by GRC and Legal. Submitted to CEO office 28 June 2025. CEO signature enables systematic data destruction workflow. Approximately 10 minutes required. POPIA compliance dependency — cannot proceed without it.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MILESTONE TRACKER -->
+  <div class="card">
+    <div class="ct">Q3 2025 milestone tracker</div>
+    <div class="two" style="margin-bottom:0;">
+      <div>
+        <div class="milestone-row"><div class="ms-dot ms-due"></div><div class="ms-body"><div class="ms-title">Cyber IRP refresh — tabletop exercise</div><div class="ms-meta">31 Jul 2025 · IT Manager / GRC · OVERDUE — tabletop 25 Jul</div></div></div>
+        <div class="milestone-row"><div class="ms-dot ms-due"></div><div class="ms-body"><div class="ms-title">FICA training — 100% completion</div><div class="ms-meta">31 Jul 2025 · MLCO / HR · 88% done — MLCO session 15 Jul</div></div></div>
+        <div class="milestone-row"><div class="ms-dot ms-due"></div><div class="ms-body"><div class="ms-title">Reg 28 Q3 report — FSCA filing</div><div class="ms-meta">31 Jul 2025 · Naledi Pieterse · Drafting in progress</div></div></div>
+        <div class="milestone-row"><div class="ms-dot ms-due"></div><div class="ms-body"><div class="ms-title">Data retention schedule — CEO signature</div><div class="ms-meta">31 Jul 2025 · CEO · Submitted 28 Jun — awaiting action</div></div></div>
+        <div class="milestone-row"><div class="ms-dot ms-plan"></div><div class="ms-body"><div class="ms-title">COFI Act survey response — FSCA</div><div class="ms-meta">31 Aug 2025 · Divan Gerber / Legal · 60% complete</div></div></div>
+        <div class="milestone-row"><div class="ms-dot ms-plan"></div><div class="ms-body"><div class="ms-title">Staff privacy notice refresh</div><div class="ms-meta">31 Aug 2025 · Privacy Officer · In progress</div></div></div>
+      </div>
+      <div>
+        <div class="milestone-row"><div class="ms-dot ms-plan"></div><div class="ms-body"><div class="ms-title">Cloud vendor operator agreements (2)</div><div class="ms-meta">31 Aug 2025 · Legal / GRC · Drafts with Legal</div></div></div>
+        <div class="milestone-row"><div class="ms-dot ms-plan"></div><div class="ms-body"><div class="ms-title">AML Analyst — hire and start</div><div class="ms-meta">30 Sep 2025 · HR / CEO · Shortlist of 4 ready</div></div></div>
+        <div class="milestone-row"><div class="ms-dot ms-plan"></div><div class="ms-body"><div class="ms-title">GRC platform RFP — issue to market</div><div class="ms-meta">Aug 2025 · Divan Gerber / Procurement · 90% ready</div></div></div>
+        <div class="milestone-row"><div class="ms-dot ms-plan"></div><div class="ms-body"><div class="ms-title">Enhanced DDQ rollout — 3 suppliers</div><div class="ms-meta">30 Sep 2025 · COO / GRC · 1 of 3 complete</div></div></div>
+        <div class="milestone-row"><div class="ms-dot ms-plan"></div><div class="ms-body"><div class="ms-title">PF Admin and Operations PIIAs</div><div class="ms-meta">30 Sep 2025 · Privacy Officer · Commencing Aug</div></div></div>
+        <div class="milestone-row"><div class="ms-dot ms-plan"></div><div class="ms-body"><div class="ms-title">Naledi CPD top-up — 2 hours</div><div class="ms-meta">31 Aug 2025 · Naledi Pieterse · Webinar booked 15 Aug</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ LESSONS LEARNED ══════════ -->
+<div id="pg-lessons" class="pg">
+  <div class="ph">
+    <div><div class="pt">Lessons learned log</div><div class="ps">Updated within 10 days of every major event · 5 entries FY2025 · Reviewed quarterly at GRC Committee · Feeds directly into annual programme planning</div></div>
+    <span class="bdg bs">5 entries FY2025</span>
+  </div>
+
+  <div class="blk"><div class="bt">How the lessons learned log creates institutional memory</div><div class="bb">Without a disciplined lessons learned process, the same mistakes repeat — in different forms, by different people, years apart. The GRC team changes. Regulatory environments evolve. But the structural vulnerabilities — manual controls, succession gaps, siloed processes — recur unless someone writes down what happened and makes sure the fix is embedded in how the programme operates. Every lessons learned entry asks three questions: what happened, what caused it (root cause — not symptoms), and what changed as a result. If nothing changed, the entry is not complete.</div></div>
+
+  <div class="lesson ll-major">
+    <div class="ll-ref">LL-2025-001 · April 2025 · Major · Source: RCF-2025-007</div>
+    <div class="ll-title">CDD process breakdown — PEP onboarded without EDD (near miss)</div>
+    <div class="ll-body">Client T. Nkosi (former Deputy Minister of Finance) onboarded without Enhanced Due Diligence, despite meeting PEP criteria when all associated entities were screened. Three concurrent control failures: CDD form v4.1 had no directorship field (so Nkosi Capital was never disclosed); WorldCheck screening was limited to the natural person only (not connected entities); and the R1M MLCO investment gate existed in policy but was not system-enforced. Transaction monitoring detected the event 30 days post-activation. Account held, EDD completed, FIC voluntary disclosure filed, CEO approved continuation on 2 July 2025.</div>
+    <div class="ll-lessons">
+      <div class="ll-l-title">What changed as a result</div>
+      <div class="ll-l-item">CDD form v4.2 deployed — new mandatory directorship fields, entity screening requirement explicit</div>
+      <div class="ll-l-item">R1M MLCO investment gate now system-enforced — cannot be bypassed by any Distribution Advisor</div>
+      <div class="ll-l-item">WorldCheck screening procedure updated — all disclosed entities must be screened, not only the natural person</div>
+      <div class="ll-l-item">All Distribution staff retrained on new CDD form and EFT non-matching escalation obligation</div>
+      <div class="ll-l-item">Retrospective review of 62 accounts — no additional cases identified</div>
+      <div class="ll-l-item">FIC voluntary disclosure demonstrated: self-reporting produces better outcomes than being discovered</div>
+      <div class="ll-l-item">Sanitised case study issued to all staff — "this is what RCF-2025-007 teaches us"</div>
+    </div>
+    <div class="ll-meta"><span class="bdg bd" style="font-size:9px;">Major</span><span class="bdg bg2" style="font-size:9px;">RCF-2025-007</span><span class="bdg bs" style="font-size:9px;">5 of 6 remediation actions complete</span><span class="bdg bn2" style="font-size:9px;">Integrated into FY2026 audit universe</span></div>
+  </div>
+
+  <div class="lesson ll-medium">
+    <div class="ll-ref">LL-2025-002 · February 2025 · Medium · Source: FSCA routine inspection</div>
+    <div class="ll-title">FSCA inspection — satisfactory outcome with 2 minor observations</div>
+    <div class="ll-body">February 2025 FSCA routine CISCA inspection. Overall outcome: satisfactory — the first clean inspection in three years. Two minor observations: (1) staff privacy notice not updated for remote monitoring (POPIA s18); (2) one FICA training certificate held in paper register only at Distribution branch, not in the HR system.</div>
+    <div class="ll-lessons">
+      <div class="ll-l-title">What changed as a result</div>
+      <div class="ll-l-item">Staff privacy notice updated March 2025 — remote monitoring obligations now included</div>
+      <div class="ll-l-item">Paper training register at Distribution retired — HR system is the sole record from March 2025</div>
+      <div class="ll-l-item">POPIA obligations are now a standard FSCA inspection item — the assumption they were "only" an Information Regulator matter was incorrect and has been corrected in the compliance monitoring programme</div>
+      <div class="ll-l-item">Inspection readiness pack commended by FSCA — process documented and will be maintained and tested annually before each inspection cycle</div>
+    </div>
+    <div class="ll-meta"><span class="bdg bw" style="font-size:9px;">Medium</span><span class="bdg bs" style="font-size:9px;">Both observations closed before inspection close-out</span></div>
+  </div>
+
+  <div class="lesson ll-medium">
+    <div class="ll-ref">LL-2025-003 · March 2025 · Medium · Source: Near miss NM-2025-002</div>
+    <div class="ll-title">STR filed on day 14 of 15 — acting MLCO process not activated during annual leave</div>
+    <div class="ll-body">During Kagiso Dlamini's annual leave, an STR required filing. The acting MLCO process had not been formally documented or pre-approved. The STR was filed on day 14 — within the 15-day statutory deadline but only because the returning MLCO prioritised it immediately. A 24-hour leave extension would have produced a late filing and a confirmed FICA breach.</div>
+    <div class="ll-lessons">
+      <div class="ll-l-title">What changed as a result</div>
+      <div class="ll-l-item">Acting MLCO procedure formally documented in AML Programme v4.2 — specific authorisation chain, monitoring obligations, and MLCO-level escalation authority for the acting person</div>
+      <div class="ll-l-item">Deloitte Risk Advisory identified as emergency cover for MLCO absence exceeding 5 business days — engagement terms pre-agreed</div>
+      <div class="ll-l-item">AML Analyst hire accelerated — the hire creates succession depth that the acting MLCO procedure alone cannot provide</div>
+      <div class="ll-l-item">The 15-day STR deadline has no tolerance — any process that depends on a single named individual without a documented acting arrangement creates a compliance timing risk. This principle is now applied to all FSCA Key Individual roles.</div>
+    </div>
+    <div class="ll-meta"><span class="bdg bw" style="font-size:9px;">Medium</span><span class="bdg bs" style="font-size:9px;">Acting MLCO procedure documented in AML v4.2</span></div>
+  </div>
+
+  <div class="lesson ll-medium">
+    <div class="ll-ref">LL-2025-004 · May 2025 · Medium · Source: IA finding AF-2025-04</div>
+    <div class="ll-title">Third-party DDQ gaps — 3 critical suppliers without current assessments in 24+ months</div>
+    <div class="ll-body">Internal audit identified that 3 Tier 1 suppliers (payroll bureau, Cloud Vendor A, Cloud Vendor B) had not been subject to a full DDQ review for more than two years. A DDQ process existed, but it had no calendar-driven renewal cycle — so DDQs expired without triggering any action. The Group could not evidence adequate third-party oversight to an FSCA or Information Regulator inspection.</div>
+    <div class="ll-lessons">
+      <div class="ll-l-title">What changed as a result</div>
+      <div class="ll-l-item">DDQ renewal calendar integrated into the Group compliance calendar (BP-06) — automatic 90-day advance reminder before every Tier 1 supplier DDQ expiry</div>
+      <div class="ll-l-item">POPIA operator agreement process and third-party DDQ process consolidated into a single supplier governance framework under joint COO and GRC ownership — previously managed by different teams without coordination</div>
+      <div class="ll-l-item">GRC platform FY2026 will include a dedicated third-party risk module with automatic renewal workflow — this gap is a direct consequence of the manual process environment that the platform resolves</div>
+      <div class="ll-l-item">Principle derived: a process without a calendar-driven enforcement mechanism is not a reliable control. Having a DDQ process ≠ having current DDQs.</div>
+    </div>
+    <div class="ll-meta"><span class="bdg bw" style="font-size:9px;">Medium</span><span class="bdg bn2" style="font-size:9px;">DDQ calendar now in compliance calendar</span><span class="bdg bw" style="font-size:9px;">Enhanced DDQ rollout Sep 2025</span></div>
+  </div>
+
+  <div class="lesson ll-minor">
+    <div class="ll-ref">LL-2025-005 · June 2025 · Minor · Source: Q2 GRC self-assessment</div>
+    <div class="ll-title">Q2 self-assessment — two persistent partial ratings for second consecutive quarter</div>
+    <div class="ll-body">The Q2 GRC self-assessment (AU-05) returned two partial ratings for the second consecutive quarter: D1 (KI CPD — Naledi's 2-hour shortfall) and D2 (staffing adequacy — AML Analyst vacancy). Neither is critical individually, but recurring partial ratings in consecutive quarters indicate that people-related risks are not being resolved at the required pace.</div>
+    <div class="ll-lessons">
+      <div class="ll-l-title">What changed as a result</div>
+      <div class="ll-l-item">Recurring partial ratings trigger automatic escalation protocol after two consecutive quarters — regardless of individual severity. This is now documented in the GRC self-assessment process.</div>
+      <div class="ll-l-item">AML Analyst hire escalated from HR administration to a CEO-level regulatory risk item — the word "vacancy" is insufficient to convey the urgency of a regulated role without succession.</div>
+      <div class="ll-l-item">CPD shortfalls for FSCA Key Individuals must generate automated alerts 90 days before the deadline — not be discovered in a quarterly self-assessment. This is a day-one GRC platform requirement.</div>
+      <div class="ll-l-item">The GRC self-assessment process proved its value by surfacing these issues between audits. The process is working as designed.</div>
+    </div>
+    <div class="ll-meta"><span class="bdg bs" style="font-size:9px;">Minor</span><span class="bdg bn2" style="font-size:9px;">Naledi CPD webinar booked 15 Aug</span><span class="bdg bn2" style="font-size:9px;">AML hire escalated to CEO</span></div>
+  </div>
+
+  <!-- RECURRING THEMES -->
+  <div class="theme-box">
+    <div class="tb-title">Recurring themes across FY2025 — what the log is telling us</div>
+    <div class="tb-items">
+      <div class="tb-item">
+        <div class="tb-item-title">Theme 1 — Manual processes create systemic compliance risk</div>
+        <div class="tb-item-body">LL-001 (R1M gate not system-enforced), LL-004 (DDQ calendar not automated), LL-005 (CPD not tracked automatically). Three of five entries trace their root cause to a manual process in a situation where system enforcement was possible. Primary resolution: GRC platform implementation. Until then, manual processes must have calendar-driven enforcement mechanisms.</div>
+      </div>
+      <div class="tb-item">
+        <div class="tb-item-title">Theme 2 — Succession gaps in regulated roles create compliance timing risk</div>
+        <div class="tb-item-body">LL-003 (no acting MLCO procedure) and LL-005 (AML Analyst vacancy) both reflect the same structural gap: critical regulatory roles with no succession. A single person on leave can create a statutory deadline risk. Acting procedures and succession pipelines are not HR niceties — they are compliance controls.</div>
+      </div>
+      <div class="tb-item">
+        <div class="tb-item-title">Theme 3 — Proactive disclosure produces better regulatory outcomes</div>
+        <div class="tb-item-body">Both LL-001 (FIC voluntary disclosure) and LL-002 (FSCA inspection) demonstrate that transparency with regulators — self-reporting before being discovered, maintaining an inspection readiness posture — consistently produces better outcomes than defensive or reactive engagement. This should become a defining cultural characteristic of the programme.</div>
+      </div>
+      <div class="tb-item">
+        <div class="tb-item-title">Theme 4 — The self-assessment process works — but findings must close</div>
+        <div class="tb-item-body">LL-005 demonstrates that the quarterly GRC self-assessment is identifying issues between audits. This is exactly what it is designed to do. The programme risk is not that the self-assessment fails to find issues — it is that identified issues remain "partial" without closure. Recurring partials require escalation, not acceptance.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+function showPg(id){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nt').forEach(t=>t.classList.remove('active'));
+  document.getElementById('pg-'+id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
